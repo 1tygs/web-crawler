@@ -8,9 +8,9 @@
 # nothing else, uv included, as a user who isn't root. The base images are pinned by digest;
 # Dependabot keeps them current.
 
-FROM ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
-FROM python:3.14.9-slim-trixie@sha256:35caba83af2fe6da9a5d922f9b0156f21d1246a48278c58a08bd253303ba42e8 AS build
+FROM python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS build
 COPY --from=uv /uv /bin/uv
 # The image's own Python, bytecode compiled ahead, and files copied out of uv's cache, which
 # is a mount of its own.
@@ -27,7 +27,7 @@ COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --no-editable
 
-FROM python:3.14.9-slim-trixie@sha256:35caba83af2fe6da9a5d922f9b0156f21d1246a48278c58a08bd253303ba42e8
+FROM python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
 LABEL org.opencontainers.image.title="web-crawler" \
       org.opencontainers.image.description="A fast, accurate and polite single-host web crawler" \
       org.opencontainers.image.source="https://github.com/1tygs/web-crawler" \
